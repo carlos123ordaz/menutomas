@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const mapsKey = import.meta.env.PUBLIC_GOOGLE_MAPS_KEY;
+---
+
+<BaseLayout title="Toma's — Sabor casero que conquista">
+
+<!-- ============ MARQUESINA DE OFERTAS ============ -->
+<div class="deal-marquee" data-screen-label="Marquesina">
+  <div class="deal-track">
+    <span>¡Promo del día! Hasta 20% de descuento de 2 a 5 pm</span>
+    <span>Menú del día recién hecho · S/18</span>
+    <span>Delivery a Miraflores y San Isidro</span>
+    <span>¡Promo del día! Hasta 20% de descuento de 2 a 5 pm</span>
+    <span>Menú del día recién hecho · S/18</span>
+    <span>Delivery a Miraflores y San Isidro</span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" data-screen-label="Header">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="/assets/logo-green.png" alt="Toma's"></a>
+    <nav class="main-nav">
+      <a href="#menu">Menú</a>
+      <a href="/carta">Carta</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#ubicaciones">Locales</a>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn" href="#ubicaciones" aria-label="Ubicaciones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+      </a>
+      <button class="icon-btn" id="cart-open" aria-label="Ver pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-dot">0</span>
+      </button>
+      <a class="btn btn-primary header-cta" href="#" data-wa-generic="miraflores" target="_blank" rel="noopener">
+        <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"></path></svg>
+        <span>Pedir</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio" data-screen-label="Hero">
+  <div class="hero-photo">
+    <img src="/assets/hero.png" alt="Plato estrella de Toma's">
+  </div>
+  <div class="hero-panel">
+    <span class="eyebrow">Menú de hoy · <span id="menu-day">Hoy</span></span>
+    <h1>Sabor casero que <em>conquista</em></h1>
+    <p>Cocina peruana recién hecha cada mañana en Miraflores y San Isidro. Arma tu pedido y confírmalo por WhatsApp en menos de un minuto.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-cream" href="#menu">Ver menú del día</a>
+      <a class="btn btn-wa" href="#" data-wa-generic="miraflores" target="_blank" rel="noopener">
+        <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"></path></svg>
+        <span>Pedir por WhatsApp</span>
+      </a>
+    </div>
+    <div class="star-badge" aria-hidden="true"><span>Listo en<br><b>30</b>min</span></div>
+  </div>
+</section>
+
+<!-- ============ BANDA DE PROMO + COUNTDOWN ============ -->
+<section class="deal-band" data-screen-label="Promo semanal">
+  <div class="wrap">
+    <div>
+      <span class="tag yellow">Promo de la semana</span>
+      <h3 style="margin-top:14px;">Combo familiar al precio de la casa</h3>
+      <p>Aprovecha antes de que se acabe la semana.</p>
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="cd-cell"><b>00</b><span>Días</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-cell"><b>00</b><span>Hrs</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-cell"><b>00</b><span>Min</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-cell"><b>00</b><span>Seg</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENÚ ============ -->
+<section class="section" id="menu" data-screen-label="Menú del día">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="kicker">Recién hecho, todos los días</div>
+      <h2>Menú del día</h2>
+      <p>Toca <b>+ Agregar</b> en tus platos y arma tu pedido. Al final lo confirmas por WhatsApp, sin registros ni apps.</p>
+    </div>
+
+    <!-- Selector de categorías -->
+    <div class="cat-picker reveal">
+      <button class="cat-pick" data-pick="cat-dia"><span class="oct"><img src="/assets/dish-hamburguesa.png" alt="Plato del día"></span><span class="lbl red">Plato del día</span></button>
+      <button class="cat-pick" data-pick="cat-plancha"><span class="oct"><img src="/assets/dish-pollo-plancha.png" alt="A la plancha"></span><span class="lbl green">A la plancha</span></button>
+      <button class="cat-pick" data-pick="cat-light"><span class="oct"><img src="/assets/dish-ensalada.png" alt="Opción light"></span><span class="lbl green">Light</span></button>
+      <button class="cat-pick" data-pick="cat-carta"><span class="oct"><img src="/assets/dish-milanesa.png" alt="A la carta"></span><span class="lbl yellow">A la carta</span></button>
+      <button class="cat-pick" data-pick="cat-sopas"><span class="oct"><image-slot id="pick-sopas" shape="rect" placeholder="Foto: sopa"></image-slot></span><span class="lbl yellow">Sopas</span></button>
+    </div>
+
+    <div class="cat-tabs" role="tablist">
+      <button class="cat-tab active" data-target="cat-dia">Plato del día <span class="p">S/18</span></button>
+      <button class="cat-tab" data-target="cat-plancha">A la plancha <span class="p">S/21</span></button>
+      <button class="cat-tab" data-target="cat-light">Light <span class="p">S/23</span></button>
+      <button class="cat-tab" data-target="cat-carta">A la carta</button>
+      <button class="cat-tab" data-target="cat-sopas">Sopas</button>
+    </div>
+
+    <div class="menu-cat reveal" id="cat-dia">
+      <div class="cat-header"><h3>Plato del día</h3><span class="cat-price">S/18</span></div>
+      <p class="cat-note"><b>Incluye entrada a elegir:</b> sopa de casa, palta rellena, tequeños de jamón o ensalada mixta.</p>
+      <div class="dish-list" data-cat-grid="dia"></div>
+    </div>
+    <div class="menu-cat reveal" id="cat-plancha">
+      <div class="cat-header"><h3>A la plancha</h3><span class="cat-price">S/21</span></div>
+      <p class="cat-note"><b>Pídelo con:</b> papas fritas + entrada del día.</p>
+      <div class="dish-grid" data-cat-grid="plancha"></div>
+    </div>
+    <div class="menu-cat reveal" id="cat-light">
+      <div class="cat-header"><h3>Opción light</h3><span class="cat-price">S/23</span></div>
+      <p class="cat-note"><b>Fresco y liviano:</b> ensaladas cocidas o frescas, siempre con palta.</p>
+      <div class="dish-grid" data-cat-grid="light"></div>
+    </div>
+    <div class="menu-cat reveal" id="cat-carta">
+      <div class="cat-header"><h3>A la carta</h3></div>
+      <p class="cat-note">Clásicos de siempre, en porción completa.</p>
+      <div class="dish-list" data-cat-grid="carta"></div>
+    </div>
+    <div class="menu-cat reveal" id="cat-sopas">
+      <div class="cat-header"><h3>Sopas</h3></div>
+      <p class="cat-note">Reconfortantes, con papa amarilla y cabello de ángel.</p>
+      <div class="dish-list" data-cat-grid="sopas"></div>
+    </div>
+
+    <div class="center" style="margin-top:18px;">
+      <a class="btn btn-red" href="/carta">Ver la carta completa</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO PEDIR ============ -->
+<section class="section" id="como" data-screen-label="Cómo pedir">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="kicker">Sin apps, sin registros</div>
+      <h2>Pedir toma un minuto</h2>
+    </div>
+    <div class="steps">
+      <div class="step-card reveal">
+        <span class="zig"></span>
+        <div class="step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle></svg>01</div>
+        <h3>Elige tus platos</h3>
+        <p>Marca lo que se te antoje del menú del día y ajusta las cantidades.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="zig"></span>
+        <div class="step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l1.5-3.2A8 8 0 1 1 21 12Z"></path></svg>02</div>
+        <h3>Confirma por WhatsApp</h3>
+        <p>Tu pedido se arma solo en un mensaje. Lo envías y te confirmamos al instante.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="zig"></span>
+        <div class="step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11 12 4l8 7"></path><path d="M6 10v9h12v-9"></path></svg>03</div>
+        <h3>Recibe o recoge</h3>
+        <p>Delivery a tu oficina o casa, o recógelo listo en el local que prefieras.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS ============ -->
+<section class="section story" id="nosotros" data-screen-label="Nosotros">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Nuestra historia</div>
+      <h2>Cocina de casa,<br>hecha cada mañana</h2>
+      <p>En Toma's cocinamos como en casa: el mercado temprano, la olla a fuego lento y el menú escrito a mano cada día. Nada se guarda para mañana.</p>
+      <p>Por eso nuestro menú cambia a diario — <b>lo que ves hoy, se cocinó hoy</b>. Sazón criolla de verdad, porciones honestas y precios de menú.</p>
+      <div class="story-stats">
+        <div><b>Hoy</b><span>cocinado cada mañana</span></div>
+        <div><b>100%</b><span>casero, recetas de familia</span></div>
+        <div><b>2</b><span>locales en Lima</span></div>
+      </div>
+    </div>
+    <div class="story-visual reveal">
+      <image-slot id="foto-cocina" shape="rect" placeholder="Foto: cocina o chef"></image-slot>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIOS ============ -->
+<section class="section" id="testimonios" data-screen-label="Testimonios">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <h2><span class="quote-marks">"</span> Testimonios <span class="quote-marks">"</span></h2>
+    </div>
+    <div class="testi-stage reveal">
+      <button class="testi-nav testi-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <button class="testi-nav testi-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"></path></svg></button>
+      <div class="testi-track" id="testi-track"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACIONES ============ -->
+<section class="section" id="ubicaciones" data-screen-label="Ubicaciones">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="kicker">Encuéntranos</div>
+      <h2>Dos locales, un mismo sabor</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card reveal">
+        <div class="loc-map">
+          <iframe
+            src={`https://www.google.com/maps/embed/v1/place?key=${mapsKey}&q=Pasaje+M%C3%A1rtir+Jos%C3%A9+Olaya+171%2C+Miraflores%2C+Lima%2C+Per%C3%BA&zoom=16`}
+            width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Mapa Miraflores"></iframe>
+        </div>
+        <div class="loc-body">
+          <h3>Miraflores</h3>
+          <address>Pasaje Mártir José Olaya 171</address>
+          <div class="loc-phone">966 928 001</div>
+          <div class="loc-hours"><span class="dot-open"></span> Menú del día, de lunes a sábado</div>
+          <a class="btn btn-wa" href="#" data-wa-generic="miraflores" target="_blank" rel="noopener">
+            <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"></path></svg>
+            <span>Pedir en Miraflores</span>
+          </a>
+        </div>
+      </div>
+      <div class="loc-card reveal">
+        <div class="loc-map">
+          <iframe
+            src={`https://www.google.com/maps/embed/v1/place?key=${mapsKey}&q=San+Isidro%2C+Lima%2C+Per%C3%BA&zoom=15`}
+            width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Mapa San Isidro"></iframe>
+        </div>
+        <div class="loc-body">
+          <h3>San Isidro</h3>
+          <address>Pregúntanos la dirección exacta por WhatsApp</address>
+          <div class="loc-phone">974 147 580</div>
+          <div class="loc-hours"><span class="dot-open"></span> Menú del día, de lunes a sábado</div>
+          <a class="btn btn-wa" href="#" data-wa-generic="sanisidro" target="_blank" rel="noopener">
+            <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"></path></svg>
+            <span>Pedir en San Isidro</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#inicio"><img src="/assets/logo-cream.png" alt="Toma's" style="height:54px;"></a>
+      <p class="footer-note-top" style="margin-top:14px;">Sabor casero que conquista. Pedidos por WhatsApp.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/menutomas" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1Z"></path></svg></a>
+        <a href="#" data-wa-generic="miraflores" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"></path></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Horario</h4>
+      <ul>
+        <li class="hours-row"><span class="d">Lun–Sáb</span> 9:00 – 20:30</li>
+        <li class="hours-row"><span class="d">Dom</span> Cerrado</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <ul>
+        <li><a href="#menu">Menú del día</a></li>
+        <li><a href="/carta">Carta completa</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#ubicaciones">Locales</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg> Miraflores · 966 928 001<br>San Isidro · 974 147 580</div>
+      <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg> Pasaje Mártir José Olaya 171, Miraflores</div>
+    </div>
+  </div>
+  <div class="footer-wordmark" aria-hidden="true">Toma's</div>
+</footer>
+
+<!-- ============ FLOTANTES ============ -->
+<a class="fab-wa" href="#" data-wa-generic="miraflores" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"></path></svg>
+</a>
+<button class="to-top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg></button>
+
+<!-- ============ CART BAR ============ -->
+<div class="cart-bar" id="cart-bar" data-screen-label="Carrito flotante">
+  <div class="cart-info">
+    <div class="cart-count">0 platos</div>
+    <div class="cart-total">S/0</div>
+  </div>
+  <button class="btn btn-cream" id="cart-open">Pedir ahora</button>
+</div>
+
+<!-- ============ ORDER SHEET ============ -->
+<div class="sheet-overlay" data-sheet-close=""></div>
+<div class="sheet" data-screen-label="Resumen de pedido">
+  <div class="sheet-grab"></div>
+  <h3>Tu pedido</h3>
+  <div class="sheet-sub">Revisa y confirma — el mensaje se arma solo.</div>
+  <div class="sheet-items" id="sheet-items"></div>
+  <div class="loc-pick">
+    <button data-loc="miraflores">Miraflores<small>Psje. Mártir José Olaya 171</small></button>
+    <button data-loc="sanisidro">San Isidro<small>974 147 580</small></button>
+  </div>
+  <div class="sheet-total"><span class="t-label">Total</span><span class="t-amount" id="sheet-total">S/0</span></div>
+  <a class="btn btn-wa" id="sheet-wa" href="#" target="_blank" rel="noopener">
+    <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"></path></svg>
+    <span>Confirmar por WhatsApp</span>
+  </a>
+</div>
+
+<!-- ============ SCRIPTS ============ -->
+<script is:inline>
+  window.addEventListener("DOMContentLoaded", function () {
+    var track = document.getElementById("testi-track");
+    if (!track || !window.TOMAS) return;
+    track.innerHTML = window.TOMAS.TESTIMONIALS.map(function (t, i) {
+      var stars = "★★★★★".slice(0, t.rating);
+      return '<div class="testi-slide' + (i === 0 ? " active" : "") + '">' +
+        '<div class="testi-card"><span class="testi-meta">' + t.name + ' — ' + t.place + '</span>' +
+        '<p class="testi-quote">"' + t.quote + '"</p>' +
+        '<div class="testi-foot"><span class="testi-ordered"><b>Pidió</b>' + t.ordered + '</span>' +
+        '<span class="testi-stars">' + stars + '</span></div></div>' +
+        '<div class="testi-photo"><image-slot id="' + t.slot + '" shape="rect" placeholder="Foto: cliente disfrutando"></image-slot></div>' +
+        '</div>';
+    }).join("");
+  });
+</script>
+
+<script is:inline src="/image-slot.js"></script>
+<script is:inline src="/tomas-data.js"></script>
+<script is:inline src="/tomas-bold.js"></script>
+
+</BaseLayout>
